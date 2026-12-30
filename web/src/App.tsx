@@ -148,7 +148,7 @@ export function App() {
             brands={TOPIC01_META.brands}
             results={TOPIC01_RESULTS}
             roi={TOPIC01_ROI}
-            verbatimLabel="Đúng giá, đúng ưu đãi và màu nhận diện"
+            verbatimLabel="Chuẩn giá và nhận diện"
             onOpenLightbox={openLightbox}
           />
         )}
@@ -164,7 +164,7 @@ export function App() {
             brands={TOPIC35_META.brands}
             results={TOPIC35_RESULTS}
             roi={TOPIC35_ROI}
-            verbatimLabel="Giữ nguyên văn 100% lời khen thật"
+            verbatimLabel="Nguyên văn 100% lời khen"
             onOpenLightbox={openLightbox}
           />
         )}
