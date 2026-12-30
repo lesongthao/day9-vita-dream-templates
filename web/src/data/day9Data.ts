@@ -2,8 +2,8 @@ import type { RoiModel, TemplateItemResult } from "./day9Types";
 
 export const DAY9_META = {
   title: "Bộ đôi template đa ngành trên Vita Dream",
-  totalCredits: 12455,
-  // 5.758 (Đề 1) + 6.696 (Đề 35 tính cả 1 lần sửa sạch nhãn Taxi) = 12.454 (~12.455 delta ví)
+  totalCredits: 13090,
+  // 5.758 (Đề 1) + 7.331 (Đề 35 tính cả 1 lần sửa nhãn Taxi và 1 lượt chạy lại 3B) = ~13.090 delta ví
 };
 
 export const TOPIC01_META = {

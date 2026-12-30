@@ -116,7 +116,8 @@ export function TemplateGalleryTab({
                   `${item.brand} | ${item.primaryFieldLabel}: ${item.primaryFieldValue}`
                 )
               }
-              className="group relative block w-full overflow-hidden rounded-lg border focus-visible:outline-2 focus-visible:outline-offset-2"
+              aria-label={`Phóng to ảnh ${item.code}: ${item.title}`}
+              className="block w-full cursor-zoom-in overflow-hidden rounded-lg border focus-visible:outline-2 focus-visible:outline-offset-2"
               style={{ borderColor: "var(--border-subtle)" }}
             >
               <img
@@ -124,10 +125,6 @@ export function TemplateGalleryTab({
                 alt={`${item.brand} ${item.title}`}
                 className="aspect-[4/5] w-full object-cover"
               />
-              <span className="pl-pill absolute right-2 bottom-2 bg-white/95 text-slate-900 shadow-sm dark:bg-slate-900/95 dark:text-slate-100">
-                <Maximize2 className="h-3.5 w-3.5" />
-                Phóng to
-              </span>
             </button>
 
             <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-medium">
@@ -161,9 +158,25 @@ export function TemplateGalleryTab({
               </p>
             </div>
 
-            <div className="mt-auto flex items-center gap-1.5 pt-3 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-              <span>{verbatimLabel}</span>
+            <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-xs font-medium">
+              <div className="flex min-w-0 items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{verbatimLabel}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenLightbox(
+                    item.imagePath,
+                    `${item.code}: ${item.title}`,
+                    `${item.brand} | ${item.primaryFieldLabel}: ${item.primaryFieldValue}`
+                  )
+                }
+                className="pl-btn-outline shrink-0 px-2.5 py-1 text-xs"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+                Phóng to
+              </button>
             </div>
           </article>
         ))}
