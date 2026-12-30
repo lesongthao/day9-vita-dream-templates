@@ -1,0 +1,96 @@
+{
+  "kind": "pam.workflow",
+  "version": 1,
+  "exportedAt": "2026-12-30T10:15:00.000Z",
+  "workflow": {
+    "name": "Day 9 - Đề 35: Biến Lời Khen Thật Thành Ảnh Đăng Nguyên Văn",
+    "description": "Template biến phản hồi thật của khách hàng thành ảnh đăng mạng xã hội đúng nhận diện mà giữ nguyên 100% câu chữ gốc.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "ask-brief",
+          "type": "ask",
+          "label": "Điền thông tin đầu vào",
+          "config": {
+            "fields": [
+              {
+                "key": "brand_name",
+                "question": "1. Tên thương hiệu và dịch vụ (VD: Xanh SM - Gọi xe điện)",
+                "required": true
+              },
+              {
+                "key": "brand_colors",
+                "question": "2. Mã màu nhận diện HEX và phong cách (VD: #00B8A9 xanh ngọc, #0A2540 xanh đậm, #FFFFFF trắng)",
+                "required": true
+              },
+              {
+                "key": "exact_quote",
+                "question": "3. Lời khen nguyên văn của khách hàng (tuyệt đối không sửa lời)",
+                "required": true
+              },
+              {
+                "key": "reviewer_info",
+                "question": "4. Tên khách hàng và ngữ cảnh sử dụng (VD: Chị Minh Hằng - Hà Nội, Xanh SM Car)",
+                "required": true
+              },
+              {
+                "key": "rating_label",
+                "question": "5. Điểm đánh giá và nguồn xác thực (VD: 5/5 sao - Đánh giá xác thực trên ứng dụng)",
+                "required": true
+              }
+            ]
+          },
+          "position": {
+            "x": 80,
+            "y": 220
+          }
+        },
+        {
+          "id": "text-blueprint",
+          "type": "text",
+          "label": "Khóa nội dung và bố cục tiếng Việt",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-brief",
+                "role": "Reference",
+                "caption": "Brief thương hiệu và nội dung người dùng nhập"
+              }
+            ],
+            "prompt": "Bạn là Nhà thiết kế đồ họa social proof cho thương hiệu lớn. Đọc dữ liệu từ @[Điền thông tin đầu vào](step:ask-brief) và viết DUY NHẤT 1 prompt dựng ảnh thẻ lời khen tỷ lệ 4:5 tối giản, đáng tin cậy, sạch như ảnh chụp đánh giá chính hãng.\nRàng buộc bắt buộc:\n1. Đặt đúng logo thương hiệu từ tệp logo đính kèm ở phần đầu hoặc chân thẻ.\n2. Dùng đúng mã màu HEX thương hiệu làm nền nhấn, thẻ trích dẫn, dấu ngoặc kép và biểu tượng 5 ngôi sao.\n3. Khóa NGUYÊN VĂN TỪNG KÝ TỰ lời khen exact_quote (TUYỆT ĐỐI không viết lại, không tóm tắt, không thêm tính từ, không sửa dấu câu tiếng Việt).\n4. Hiển thị đúng reviewer_info và rating_label nguyên văn dưới trích dẫn.\n5. Không bịa khuôn mặt người thật, không chèn nhãn giả mạo, ưu tiên chữ lớn cực dễ đọc trên màn hình điện thoại."
+          },
+          "position": {
+            "x": 460,
+            "y": 220
+          }
+        },
+        {
+          "id": "image-render",
+          "type": "image",
+          "label": "Xuất ảnh thành phẩm đúng nhận diện",
+          "config": {
+            "count": 1,
+            "aspectRatio": "4:5",
+            "prompt": "Thực thi chính xác toàn bộ mô tả bố cục, màu sắc và chữ tiếng Việt nguyên văn từ @[Khóa nội dung và bố cục tiếng Việt](step:text-blueprint). Giữ logo thương hiệu sắc nét từ tệp logo đính kèm ở @[Điền thông tin đầu vào](step:ask-brief)."
+          },
+          "position": {
+            "x": 860,
+            "y": 220
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-ask-text",
+          "source": "ask-brief",
+          "target": "text-blueprint"
+        },
+        {
+          "id": "e-text-image",
+          "source": "text-blueprint",
+          "target": "image-render"
+        }
+      ]
+    }
+  }
+}

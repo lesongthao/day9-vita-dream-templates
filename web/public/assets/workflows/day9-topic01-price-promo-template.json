@@ -1,0 +1,106 @@
+{
+  "kind": "pam.workflow",
+  "version": 1,
+  "exportedAt": "2026-12-30T10:15:00.000Z",
+  "workflow": {
+    "name": "Day 9 - Đề 1: Ảnh Ưu Đãi Từ Bảng Giá Đa Ngành",
+    "description": "Template chuyển một dòng bảng giá và ưu đãi hằng tháng thành ảnh quảng cáo đúng nhận diện cho xe, bất động sản và nghỉ dưỡng.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "ask-brief",
+          "type": "ask",
+          "label": "Điền thông tin đầu vào",
+          "config": {
+            "fields": [
+              {
+                "key": "brand_name",
+                "question": "1. Tên thương hiệu và ngành hàng (VD: VinFast - Ô tô điện)",
+                "required": true
+              },
+              {
+                "key": "brand_colors",
+                "question": "2. Mã màu nhận diện HEX và phong cách (VD: #0B1F3A xanh navy, #00A8E8 xanh điện, #FFFFFF trắng)",
+                "required": true
+              },
+              {
+                "key": "product_name",
+                "question": "3. Tên mẫu xe / căn hộ / hạng phòng và phiên bản",
+                "required": true
+              },
+              {
+                "key": "price_text",
+                "question": "4. Giá bán hoặc giá niêm yết nguyên văn (VD: 299 triệu VNĐ)",
+                "required": true
+              },
+              {
+                "key": "promo_highlights",
+                "question": "5. Ưu đãi tháng này (1 đến 2 ý ngắn nguyên văn)",
+                "required": true
+              },
+              {
+                "key": "validity_cta",
+                "question": "6. Thời gian áp dụng và CTA (VD: Áp dụng tháng 01/2027 | Đăng ký lái thử ngay)",
+                "required": true
+              },
+              {
+                "key": "visual_scene",
+                "question": "7. Mô tả sản phẩm hoặc không gian chủ đạo muốn hiển thị",
+                "required": true
+              }
+            ]
+          },
+          "position": {
+            "x": 80,
+            "y": 220
+          }
+        },
+        {
+          "id": "text-blueprint",
+          "type": "text",
+          "label": "Khóa nội dung và bố cục tiếng Việt",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-brief",
+                "role": "Reference",
+                "caption": "Brief thương hiệu và nội dung người dùng nhập"
+              }
+            ],
+            "prompt": "Bạn là Giám đốc thiết kế quảng cáo thương mại đa ngành. Đọc dữ liệu bảng giá và ưu đãi từ @[Điền thông tin đầu vào](step:ask-brief) và viết DUY NHẤT 1 prompt tạo poster quảng cáo thương mại tỷ lệ 4:5 sắc nét như chiến dịch studio chuyên nghiệp.\nRàng buộc bắt buộc:\n1. Đặt logo thương hiệu từ tệp logo đính kèm ở góc trên trái trên nền sạch có độ tương phản cao.\n2. Dùng đúng mã màu HEX thương hiệu cho khối nhấn giá, viền đồ họa và nút CTA.\n3. Khóa NGUYÊN VĂN 100% chữ tiếng Việt có dấu và con số từ brief (không làm tròn, không tự bịa số, không thêm dấu phẩy/chấm lạ):\n   - Tên sản phẩm/dịch vụ\n   - Mức giá nổi bật nhất\n   - Đúng các gạch đầu dòng ưu đãi\n   - Thời gian áp dụng và CTA ở chân poster\n4. Ảnh chủ đạo chân thực theo mô tả visual_scene, ánh sáng thương mại sắc nét, không méo chữ, bố cục tối giản dễ đọc trên điện thoại trong 3 giây."
+          },
+          "position": {
+            "x": 460,
+            "y": 220
+          }
+        },
+        {
+          "id": "image-render",
+          "type": "image",
+          "label": "Xuất ảnh thành phẩm đúng nhận diện",
+          "config": {
+            "count": 1,
+            "aspectRatio": "4:5",
+            "prompt": "Thực thi chính xác toàn bộ mô tả bố cục, màu sắc và chữ tiếng Việt nguyên văn từ @[Khóa nội dung và bố cục tiếng Việt](step:text-blueprint). Giữ logo thương hiệu sắc nét từ tệp logo đính kèm ở @[Điền thông tin đầu vào](step:ask-brief)."
+          },
+          "position": {
+            "x": 860,
+            "y": 220
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-ask-text",
+          "source": "ask-brief",
+          "target": "text-blueprint"
+        },
+        {
+          "id": "e-text-image",
+          "source": "text-blueprint",
+          "target": "image-render"
+        }
+      ]
+    }
+  }
+}

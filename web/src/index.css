@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "../node_modules/preline/variants.css";
+@source "../node_modules/preline/dist/*.js";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter", "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #e2e8f0;
+  --accent-brand: #0f4c81;
+  --accent-hover: #0a365c;
+  --accent-soft: #e0eef9;
+  --accent-text: #0f4c81;
+}
+
+.dark {
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border-subtle: #334155;
+  --accent-brand: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: #102a43;
+  --accent-text: #7dd3fc;
+}
+
+html {
+  font-family: "Inter", "Be Vietnam Pro", system-ui, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 0;
+}
+
+.pl-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+}
+
+.pl-card-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.625rem;
+}
+
+.pl-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: #0f4c81;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #0f4c81;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.pl-btn-primary:hover {
+  background-color: #0a365c;
+  border-color: #0a365c;
+}
+
+.pl-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.pl-btn-outline:hover {
+  background-color: var(--bg-subtle);
+}
+
+.pl-btn-primary:focus-visible,
+.pl-btn-outline:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+.pl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
